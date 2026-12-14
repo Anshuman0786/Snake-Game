@@ -42,12 +42,6 @@ add_executable(SnakeGame snake.cpp)
 # (X11/GL/pthread on Linux, winmm/gdi32/opengl32 on Windows, Cocoa/IOKit/OpenGL on macOS)
 target_link_libraries(SnakeGame PRIVATE raylib)
 
-if(MSVC)
-    # Use the static MSVC runtime so the .exe has no VC++ redistributable dependency
-    set_property(TARGET SnakeGame PROPERTY
-        MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
-endif()
-
 # ---------------------------------------------------------------------------
 # Assets: the game loads "Graphics/..." and "Sounds/..." relative to the
 # working directory, so copy them next to the executable after each build.
